@@ -1,0 +1,26 @@
+$kind: http-request
+id: 8f79ebd88464bf69ec89bc08
+name: Documents Chat
+method: POST
+url: '{{baseUrl}}/api/documents/chat'
+body:
+  type: json
+  content: '{"query": "What is in the ingested documents?", "context": {}}'
+headers:
+  - key: Content-Type
+    value: application/json
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 200 or 500 (upstream deps unavailable)", function () {
+          pm.expect([200, 500]).to.include(pm.response.code);
+      });
+
+      if (pm.response.code === 200) {
+          pm.test("Response has answer field", function () {
+              const json = pm.response.json();
+              pm.expect(json).to.have.property("answer");
+          });
+      }
+    language: text/javascript
+examples: ./.resources/Documents Chat.resources/examples

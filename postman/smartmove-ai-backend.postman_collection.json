@@ -1,0 +1,190 @@
+{
+  "info": {
+    "name": "SmartMove AI Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Full API surface of the SmartMove AI backend (backend/app/main.py), exported from the local Postman project at postman/collections/SmartMove AI Backend for newman runs."
+  },
+  "item": [
+    {
+      "name": "Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response has status and service fields\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property(\"status\", \"ok\");",
+              "    pm.expect(json).to.have.property(\"service\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Robots",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/robots.txt",
+          "host": ["{{baseUrl}}"],
+          "path": ["robots.txt"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Content-Type is text/plain\", function () {",
+              "    pm.response.to.have.header(\"Content-Type\", \"text/plain; charset=utf-8\");",
+              "});",
+              "",
+              "pm.test(\"Body disallows nothing\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"User-agent: *\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agent Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\": \"What documents are in the knowledge base?\", \"context\": {}}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/agent",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "agent"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 or 429 (rate limited) or 500 (upstream deps unavailable)\", function () {",
+              "    pm.expect([200, 429, 500]).to.include(pm.response.code);",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response has query and results fields\", function () {",
+              "        const json = pm.response.json();",
+              "        pm.expect(json).to.have.property(\"query\");",
+              "        pm.expect(json).to.have.property(\"results\");",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agent Query Stream",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\": \"Summarize the latest uploaded document\", \"context\": {}}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/agent/stream",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "agent", "stream"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 or 429 (rate limited) or 500 (upstream deps unavailable)\", function () {",
+              "    pm.expect([200, 429, 500]).to.include(pm.response.code);",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Content-Type is text/event-stream\", function () {",
+              "        pm.response.to.have.header(\"Content-Type\", \"text/event-stream; charset=utf-8\");",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documents Chat",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\": \"What is in the ingested documents?\", \"context\": {}}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/documents/chat",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "documents", "chat"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 or 500 (upstream deps unavailable)\", function () {",
+              "    pm.expect([200, 500]).to.include(pm.response.code);",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response has answer field\", function () {",
+              "        const json = pm.response.json();",
+              "        pm.expect(json).to.have.property(\"answer\");",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

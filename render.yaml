@@ -1,0 +1,59 @@
+services:
+  - type: web
+    name: rag-react-app-v2
+    runtime: docker
+    repo: https://github.com/<your-org>/<repo>
+    plan: free
+    envVars:
+      - key: REDIS_HOST
+        fromService:
+          type: redis
+          name: smartmove-redis
+          property: host
+      - key: REDIS_PORT
+        fromService:
+          type: redis
+          name: smartmove-redis
+          property: port
+      - key: REDIS_PASSWORD
+        fromService:
+          type: redis
+          name: smartmove-redis
+          property: password
+      - key: CHROMA_HOST
+        fromService:
+          type: pserv
+          name: smartmove-chroma
+          property: host
+      - key: CHROMA_PORT
+        fromService:
+          type: pserv
+          name: smartmove-chroma
+          property: port
+      - key: CHROMA_TENANT
+        value: default_tenant
+      - key: CHROMA_DATABASE
+        value: default_database
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: agent_model_name
+        value: qwen/qwen4-35b-a3b
+
+  - type: redis
+    name: smartmove-redis
+    plan: free
+    maxmemoryPolicy: allkeys-lru
+
+  - type: pserv
+    name: smartmove-chroma
+    runtime: image
+    plan: free
+    image:
+      url: docker.io/chromadb/chroma:1.5.3
+    envVars:
+      - key: PORT
+        value: 8000
+    disk:
+      name: chroma-data
+      mountPath: /data
+      sizeGB: 10

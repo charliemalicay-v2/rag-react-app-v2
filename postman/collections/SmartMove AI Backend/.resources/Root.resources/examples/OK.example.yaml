@@ -1,0 +1,12 @@
+$kind: http-example
+id: 41c0c55e1ef23ca64ea5f1a5
+name: OK
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: json
+    content: '{"status": "ok", "service": "SmartMove AI"}'
+  headers:
+    - key: Content-Type
+      value: application/json

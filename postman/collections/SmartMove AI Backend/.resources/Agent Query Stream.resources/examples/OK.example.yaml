@@ -1,0 +1,16 @@
+$kind: http-example
+id: 55ba3fbf87e8dbd9645616de
+name: OK
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: |+
+      data: {"type": "token", "content": "The"}
+
+      data: {"type": "token", "content": " document"}
+
+  headers:
+    - key: Content-Type
+      value: text/event-stream; charset=utf-8

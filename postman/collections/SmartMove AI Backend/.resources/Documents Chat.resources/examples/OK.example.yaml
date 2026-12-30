@@ -1,0 +1,12 @@
+$kind: http-example
+id: 4a511f117906974a4f77fe5f
+name: OK
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: json
+    content: '{"answer": "The ingested documents cover onboarding and relocation checklists."}'
+  headers:
+    - key: Content-Type
+      value: application/json

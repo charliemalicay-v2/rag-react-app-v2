@@ -60,3 +60,7 @@ Same pattern in `embeddings.py`: `text-embedding` in name → OpenAI, else Huggi
 - **sentence-transformers can OOM** — default embedding model `sentence-transformers/all-MiniLM-L6-v2` loads locally (~80 MB). `src/langchain_components/embeddings.py` checks available memory before loading and gives clear instructions if memory is low. To avoid OOM:
   - **WSL2**: configure `~/.wslconfig` with `memory=8GB` + `swap=8GB`, then `wsl --shutdown && wsl`
   - **Or** set `embeddings_model_name=text-embedding-3-small` in `.env` to route to OpenAI (API calls, no local load)
+
+<API_TASKS>
+Before responding to any non-trivial API engineering task — designing, implementing, mocking, testing, monitoring, documenting, or deploying an API or Postman Flow — read `postman/skills/api-engineer/SKILL.md` and follow it. It is the default entry point for API work in this repository. Pure questions and trivial one-line edits do not need it.
+</API_TASKS>

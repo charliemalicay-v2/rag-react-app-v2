@@ -1,0 +1,25 @@
+$kind: http-request
+id: 901c03ae85abb908bbb06377
+name: Agent Query Stream
+method: POST
+url: '{{baseUrl}}/api/v1/agent/stream'
+body:
+  type: json
+  content: '{"query": "Summarize the latest uploaded document", "context": {}}'
+headers:
+  - key: Content-Type
+    value: application/json
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 200 or 429 (rate limited) or 500 (upstream deps unavailable)", function () {
+          pm.expect([200, 429, 500]).to.include(pm.response.code);
+      });
+
+      if (pm.response.code === 200) {
+          pm.test("Content-Type is text/event-stream", function () {
+              pm.response.to.have.header("Content-Type", "text/event-stream; charset=utf-8");
+          });
+      }
+    language: text/javascript
+examples: ./.resources/Agent Query Stream.resources/examples

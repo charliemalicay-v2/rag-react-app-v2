@@ -1,0 +1,12 @@
+$kind: http-example
+id: bb7bcb929ab4c9be5f5356d9
+name: OK
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: json
+    content: '{"query": "What documents are in the knowledge base?", "results": {"answer": "The knowledge base currently contains 3 ingested documents.", "raw": {}}}'
+  headers:
+    - key: Content-Type
+      value: application/json

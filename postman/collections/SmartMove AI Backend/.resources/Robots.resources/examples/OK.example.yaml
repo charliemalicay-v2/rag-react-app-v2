@@ -1,0 +1,14 @@
+$kind: http-example
+id: f15e6a2959a9fa8003597594
+name: OK
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: |-
+      User-agent: *
+      Disallow:
+  headers:
+    - key: Content-Type
+      value: text/plain; charset=utf-8

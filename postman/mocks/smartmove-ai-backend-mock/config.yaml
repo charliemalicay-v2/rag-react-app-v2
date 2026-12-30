@@ -1,0 +1,14 @@
+version: 1
+id: 0a66730a-a5a4-4e95-85f0-056c8d36f4ce
+name: SmartMove AI Backend Mock
+slug: smartmove-ai-backend-mock
+protocol: http
+port: 4500
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true
+generatedFrom:
+  type: collection
+  mode: static
+  path: ../../collections/SmartMove AI Backend

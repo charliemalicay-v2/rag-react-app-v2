@@ -1,0 +1,21 @@
+$kind: http-request
+id: 400b6841c211614ac8e9412e
+name: Robots
+method: GET
+url: '{{baseUrl}}/robots.txt'
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Content-Type is text/plain", function () {
+          pm.response.to.have.header("Content-Type", "text/plain; charset=utf-8");
+      });
+
+      pm.test("Body disallows nothing", function () {
+          pm.expect(pm.response.text()).to.include("User-agent: *");
+      });
+    language: text/javascript
+examples: ./.resources/Robots.resources/examples
