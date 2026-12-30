@@ -14,8 +14,10 @@ class VectorStore:
         settings = get_settings()
         self.collection_name = collection_name
 
-        self._client = chromadb.CloudClient(
-            api_key=settings.chroma_api_key,
+        self._client = chromadb.HttpClient(
+            host=settings.chroma_host,
+            port=settings.chroma_port,
+            ssl=settings.chroma_ssl,
             tenant=settings.chroma_tenant,
             database=settings.chroma_database,
         )

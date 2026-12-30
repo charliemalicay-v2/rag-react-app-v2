@@ -1,12 +1,13 @@
 from unittest.mock import MagicMock, patch
 
 import pytest
+from chromadb.errors import NotFoundError
 
 
 def test_chroma_creates_collection_when_missing():
-    with patch("chromadb.CloudClient") as mock:
+    with patch("chromadb.HttpClient") as mock:
         client = MagicMock()
-        client.get_collection = MagicMock(side_effect=ValueError("not found"))
+        client.get_collection = MagicMock(side_effect=NotFoundError("not found"))
         collection = MagicMock()
         client.create_collection = MagicMock(return_value=collection)
         mock.return_value = client
@@ -18,7 +19,7 @@ def test_chroma_creates_collection_when_missing():
 
 
 def test_chroma_uses_existing_collection():
-    with patch("chromadb.CloudClient") as mock:
+    with patch("chromadb.HttpClient") as mock:
         client = MagicMock()
         collection = MagicMock()
         client.get_collection = MagicMock(return_value=collection)
@@ -33,7 +34,7 @@ def test_chroma_uses_existing_collection():
 
 
 def test_chroma_add_documents():
-    with patch("chromadb.CloudClient") as mock:
+    with patch("chromadb.HttpClient") as mock:
         client = MagicMock()
         collection = MagicMock()
         collection.add = MagicMock()
@@ -48,7 +49,7 @@ def test_chroma_add_documents():
 
 
 def test_chroma_query():
-    with patch("chromadb.CloudClient") as mock:
+    with patch("chromadb.HttpClient") as mock:
         client = MagicMock()
         collection = MagicMock()
         collection.query = MagicMock(return_value={

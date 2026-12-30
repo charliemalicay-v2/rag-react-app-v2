@@ -14,7 +14,7 @@ def mock_create_agent():
 @pytest.mark.asyncio
 async def test_agent_initialization():
     agent = SmartMoveAgent()
-    assert agent.model_name == "minimax-m3:cloud"
+    assert agent.model_name == "gpt-4o-mini"
     assert len(agent._tools) == 2
 
 
@@ -38,6 +38,17 @@ async def test_agent_process_query_empty_result():
     result = await agent.process_query("test")
 
     assert result["answer"] == ""
+
+
+@pytest.mark.asyncio
+async def test_agent_uses_openai_llm():
+    with patch("src.ai_agent.agent.get_llm") as mock_get_llm:
+        mock_llm = MagicMock()
+        mock_get_llm.return_value = mock_llm
+        agent = SmartMoveAgent()
+        mock_get_llm.assert_called_once_with(
+            model_name="gpt-4o-mini", temperature=0.0, streaming=False
+        )
 
 
 @pytest.mark.asyncio

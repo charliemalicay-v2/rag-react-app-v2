@@ -6,7 +6,6 @@ from langchain_core.tools import Tool
 from langchain_core.messages import HumanMessage
 
 from backend.app.core.config import get_settings
-from src.langchain_components.embeddings import get_embeddings
 from src.langchain_components.llm import get_llm
 from src.langchain_components.vector_store import VectorStore
 
@@ -21,29 +20,32 @@ class SmartMoveAgent:
     def __init__(self) -> None:
         settings = get_settings()
         self.model_name = settings.agent_model_name
-        self.embeddings_model_name = settings.embeddings_model_name
+        self._system_prompt = SYSTEM_PROMPT
         self._llm = get_llm(model_name=self.model_name, temperature=0.0, streaming=False)
-        self._embeddings = get_embeddings(model_name=self.embeddings_model_name)
         self._vector_store = VectorStore(collection_name=settings.chroma_collection_name)
         self._tools = self._build_tools()
-        self._agent = create_agent(
-            model=self._llm,
-            tools=self._tools,
-            system_prompt=SYSTEM_PROMPT,
-        )
+        self._agent = self._build_agent(self._llm)
+
     def _build_tools(self) -> List[Tool]:
         return [
             Tool(
-                name="Search Documents",
+                name="search_documents",
                 func=lambda q: self._vector_store.llm_enhanced_similarity_search(q, llm=self._llm),
                 description="Search the document store for relevant information. Input is a search query string.",
             ),
             Tool(
-                name="Add Document",
+                name="add_document",
                 func=lambda docs: self._vector_store.add_documents(docs),
                 description="Add a new document to the vector store. Input is a list of dicts with 'text' and 'metadata' keys.",
             ),
         ]
+
+    def _build_agent(self, llm: Any) -> Any:
+        return create_agent(
+            model=llm,
+            tools=self._tools,
+            system_prompt=self._system_prompt,
+        )
 
     def add_documents(self, documents: List[Dict[str, Any]]) -> None:
         self._vector_store.add_documents(documents)
@@ -71,11 +73,7 @@ class SmartMoveAgent:
         callbacks: Optional[List[Any]] = None,
     ) -> AsyncGenerator[str, None]:
         streaming_llm = get_llm(model_name=self.model_name, temperature=0.0, streaming=True)
-        streaming_agent = create_agent(
-            model=streaming_llm,
-            tools=self._tools,
-            system_prompt=SYSTEM_PROMPT,
-        )
+        streaming_agent = self._build_agent(streaming_llm)
 
         async for event in streaming_agent.astream(
             {"messages": [HumanMessage(content=query)]},

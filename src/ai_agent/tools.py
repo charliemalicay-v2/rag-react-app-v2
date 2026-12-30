@@ -7,7 +7,7 @@ from src.langchain_components.vector_store import VectorStore
 
 def search_documents_tool(vector_store: VectorStore) -> Tool:
     return Tool(
-        name="Search Documents",
+        name="search_documents",
         func=lambda q: vector_store.llm_enhanced_similarity_search(q),
         description="Search the document store for relevant information. Input is a search query string.",
     )
@@ -15,7 +15,7 @@ def search_documents_tool(vector_store: VectorStore) -> Tool:
 
 def add_document_tool(vector_store: VectorStore) -> Tool:
     return Tool(
-        name="Add Document",
+        name="add_document",
         func=lambda docs: vector_store.add_documents(docs),
         description="Add a new document to the vector store. Input is a list of dicts with 'text' and 'metadata' keys.",
     )
@@ -23,7 +23,7 @@ def add_document_tool(vector_store: VectorStore) -> Tool:
 
 def list_documents_tool(vector_store: VectorStore) -> Tool:
     return Tool(
-        name="List Documents",
+        name="list_documents",
         func=lambda _: {"message": "Use the vector store to list available documents."},
         description="List available documents or namespaces in the store.",
     )

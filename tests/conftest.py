@@ -44,7 +44,7 @@ def mock_settings():
     settings.redis_port = 6379
     settings.redis_password = None
     settings.backend_cors_origins = ["*"]
-    settings.agent_model_name = "minimax-m3:cloud"
+    settings.agent_model_name = "gpt-4o-mini"
     settings.embeddings_model_name = "text-embedding-3-small"
     with (
         patch("backend.app.core.config.get_settings", return_value=settings),
@@ -58,7 +58,7 @@ def mock_settings():
 
 @pytest.fixture(autouse=True)
 def mock_chromadb():
-    with patch("chromadb.CloudClient") as mock:
+    with patch("chromadb.HttpClient") as mock:
         client_instance = MagicMock()
         collection = MagicMock()
         collection.add = MagicMock()
@@ -82,9 +82,5 @@ def mock_embeddings():
     embed_instance.aembed_query = MagicMock(return_value=[0.1] * 1536)
     embed_instance.aembed_documents = MagicMock(return_value=[[0.1] * 1536, [0.2] * 1536])
 
-    with (
-        patch("src.langchain_components.embeddings.get_embeddings", return_value=embed_instance),
-        patch("src.langchain_components.vector_store.get_embeddings", return_value=embed_instance),
-        patch("src.ai_agent.agent.get_embeddings", return_value=embed_instance),
-    ):
+    with patch("src.langchain_components.embeddings.get_embeddings", return_value=embed_instance):
         yield embed_instance

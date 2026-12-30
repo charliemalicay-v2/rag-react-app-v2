@@ -69,6 +69,25 @@ def test_get_llm_default_model():
             mock_openai.assert_called_once_with("gpt-4", 0.0, False)
 
 
+def test_get_llm_openai_passes_api_key():
+    with patch("src.langchain_components.llm.get_settings") as mock_settings:
+        settings = MagicMock()
+        settings.agent_model_name = "gpt-4o-mini"
+        settings.openai_api_key = "sk-real-key-12345"
+        mock_settings.return_value = settings
+
+        with patch("src.langchain_components.llm.ChatOpenAI") as mock_chat:
+            mock_chat.return_value = MagicMock()
+            from src.langchain_components.llm import get_llm
+            llm = get_llm("gpt-4o-mini")
+            mock_chat.assert_called_once_with(
+                model="gpt-4o-mini",
+                temperature=0.0,
+                streaming=False,
+                api_key="sk-real-key-12345",
+            )
+
+
 def test_get_llm_default_ollama():
     with patch("src.langchain_components.llm.get_settings") as mock_settings:
         settings = MagicMock()

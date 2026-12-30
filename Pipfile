@@ -26,6 +26,7 @@ openpyxl = "*"
 pillow = "*"
 pytesseract = "*"
 sentence-transformers = "*"
+langchain-nvidia-ai-endpoints = "*"
 
 [dev-packages]
 pytest = "*"
